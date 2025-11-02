@@ -4,6 +4,8 @@
  */
 package modele;
 
+import java.util.*;
+
 import cartes.*;
 
 /**
@@ -11,58 +13,118 @@ import cartes.*;
  * @author 21911516
  */
 
-
 public class RegleBlackjack {
-    
+
     /**
      * comme attribute, une liste de joueur,
      * un paquet (creer à travers la factory methode du paquet)
      */
-    
-    
+    private Paquet main;
+    private List<IJoueur> joueurs;
+    private Croupier croupier;
+    private final int NOMBRE_MAIN_INITIALE = 2;
+
+    public RegleBlackjack() {
+        this.main = FactoryPaquet.createPaquet52Carte();
+        this.joueurs = new ArrayList<>();
+        this.croupier = croupier;
+    }
+
+    public Paquet getMain() {
+        return this.main;
+    }
+
+    public List<IJoueur> getJoueurs() {
+        return this.joueurs;
+    }
+
+    public Croupier getCroupier() {
+        return this.croupier;
+    }
+
     /**
      * Permet de distribuer le nombre de carte de depart aux joueurs
      * dans un jeu de blackjack
      */
-    
-    public void distribuerCartesInitiales(){};
-    
-    
+
+    public void distribuerCartesInitiales() {
+
+        this.joueurs.add(this.croupier);
+        for (IJoueur joueur : this.joueurs) {
+            for (int i = 0; i < NOMBRE_MAIN_INITIALE; i++) {
+                joueur.getMain().ajouterCarteAuDessus(this.main.retirerPremiereCarte());
+            }
+        }
+
+    }
+
     /**
      * Cette methode permet d'extraire la valeur associer à une carte.
      *
      * @param main
      * @return la valeur de la carte.
      */
-    private int valeurMain(Paquet main){
-        return 0;
+    private int valeurMain(IJoueur joueur) {
+        int valeurTotal = 0;
+        int asValeur = 0;
+
+        for (Carte c : joueur.getMain().getListeCartes()) {
+
+            int valeur = this.valeurDeLaCarte(c);
+
+            if (valeur == 11) {
+                asValeur++;
+            }
+
+            valeurTotal += valeur;
+        }
+        // valeur de As passe de 11 à 1 si dépassement
+        while (valeurTotal > 21 && asValeur > 0) {
+            valeurTotal -= 10; // 11 -> 1
+            asValeur--;
+        }
+        return valeurTotal;
     }
-    
+
+    private int valeurDeLaCarte(Carte c) {
+
+        String hauteur = c.getHauteur().toLowerCase();
+        if (hauteur.equals("valet") || hauteur.equals("dame") || hauteur.equals("roi")) {
+            return 10;
+        } else if (hauteur.equals("as")) {
+            return 11;
+        } else {
+            return Integer.parseInt(hauteur);
+        }
+    }
+
     /**
      * Permet de savoir si un joueur a fait un blackjack
      */
-    public boolean estBlackjack(){
+    public boolean estBlackjack() {
         return false;
     }
-    
+
     /**
      * Permet de savoir si un joueur a depassé un total de 21 points
      */
-    public boolean estBust(){
+    public boolean estBust() {
         return false;
     }
-    
+
     /**
      * Permet à un joueur de piocher une carte durant une partie
      */
-    public void piocherUneCarte(){}
-    
-    
+    public void piocherUneCarte() {
+    }
+
     /**
      * permet de faire une partie de blackjack entre joueur.
-     * Elle va melanger les cartes du paquet avant la distribution des cartes initiales.
+     * Elle va melanger les cartes du paquet avant la distribution des cartes
+     * initiales.
      */
-    public void faireUnePartie(){}
+    public void faireUnePartie() {
+    }
 
     /**
      * LES AUTRES METHODES UTILE AU JEU DE BLACKJACK
