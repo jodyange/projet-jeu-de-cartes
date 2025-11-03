@@ -1,15 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package cartes;
+
+package cartes.model;
 
 import java.util.*;
+import cartes.utils.*;
 
-/**
- *
- * @author 21911516
- */
+import cartes.utils.AbstractModeleEcoutable;
+
+
 public class Paquet extends AbstractModeleEcoutable {
     
     private List<Carte> listeCartes;

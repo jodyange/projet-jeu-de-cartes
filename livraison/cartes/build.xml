@@ -88,7 +88,7 @@
 
         </javac> 
 
--->
+-->git clone https://redmine-etu.unicaen.fr/git/toukourou-kone-agbohouto-adekoya
 
         <!-- Copy application resources -->
         <copy todir="${build.home}">
@@ -116,7 +116,7 @@
         <!-- Create application JAR file -->
         <jar jarfile="${dist.home}/${app.fullname}.jar" basedir="${build.home}">
             <manifest>
-                <attribute name="Main-Class" value="cartes.MainClass"/>
+                <attribute name="Main-Class" value="cartes.Demo"/>
                 <!-- <attribute name="Class-Path" value="lib/utilsGL.jar" /> -->
             </manifest>
         </jar>

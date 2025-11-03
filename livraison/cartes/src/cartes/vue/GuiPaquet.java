@@ -1,17 +1,17 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package cartes;
+
+package cartes.vue;
 
 import java.awt.*;
 import javax.swing.*;
+import cartes.model.*;
+//import cartes.vue.*;
+import cartes.controleur.*;
 
 /**
  *
  * @author 21911516
  */
-public class TestGui extends JFrame {
+public class GuiPaquet extends JFrame {
     
     private Paquet pioche;
     private Paquet main;
@@ -21,7 +21,7 @@ public class TestGui extends JFrame {
     private VuePaquetVisible vueMain;
     private VuePaquetVisible vueDefausse;
 
-    public TestGui() {
+    public GuiPaquet() {
  
         super("Jeu de 52 cartes");
         Container cp = this.getContentPane();
@@ -48,13 +48,22 @@ public class TestGui extends JFrame {
         ControleurPiocheVersPaquet controleurPiocheVersPaquet1 = new ControleurPiocheVersPaquet(vueDefausse, pioche);
         
         JPanel panelPioche = new JPanel(new BorderLayout());
+        JScrollPane scrollPioche = new JScrollPane(vuePiocheCache, JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        scrollPioche.getHorizontalScrollBar().setUnitIncrement(16);
         panelPioche.add(vuePiocheCache);
         
+        
         JPanel panelMain = new JPanel(new BorderLayout());
-        panelMain.add(vueMain);
+        JScrollPane scrollMain = new JScrollPane(vueMain, JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        scrollMain.getHorizontalScrollBar().setUnitIncrement(16); // Vitesse de défilement
+        panelMain.add(scrollMain);
+        
         
         JPanel panelDefausse = new JPanel(new BorderLayout());
-        panelDefausse.add(vueDefausse);
+        JScrollPane scrollDefausse = new JScrollPane(vueDefausse, JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        scrollDefausse.getHorizontalScrollBar().setUnitIncrement(16);
+        panelDefausse.add(scrollDefausse);
+        
         
         cp.add(labelPioche);
         cp.add(panelPioche);

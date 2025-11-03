@@ -1,51 +1,48 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package cartes;
+
+package cartes.controleur;
 
 import java.awt.event.*;
+import cartes.model.*;
+import cartes.vue.*;
 
-/**
- *
- * @author 21911516
- */
-public class ControleurPiocheVersPaquet implements MouseListener {
-    private VuePaquet vueSource;
+
+
+
+public class ControleurChoixCarteVersPaquet implements MouseListener {
+    private VuePaquetVisible vueSource;
     private Paquet destination;
 
-    public ControleurPiocheVersPaquet(VuePaquet vueSource, Paquet destination) {
+    public ControleurChoixCarteVersPaquet(VuePaquetVisible vueSource, Paquet destination) {
         this.vueSource = vueSource;
         this.destination = destination;
         vueSource.addMouseListener(this);
     }
-
+    
+    
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        Carte carte = vueSource.paquet.retirerPremiereCarte();
+        Carte carte = vueSource.getPaquet().retirerPremiereCarte();
         if(carte!=null){
             destination.ajouterCarteEnDessous(carte);
         }
     }
 
+
+
     public void mousePressed(MouseEvent me) {
-       
     }
 
     public void mouseReleased(MouseEvent me) {
     }
 
     public void mouseEntered(MouseEvent me) {
-       
+        
     }
 
     public void mouseExited(MouseEvent me) {
-       
-    }
-
-
+   }
     
-
+ 
     
 }

@@ -4,11 +4,13 @@
  */
 package cartes;
 
+import cartes.vue.GuiPaquet;
+
 /**
  *
  * @author 21911516
  */
-public class MainClass {
+public class Demo {
 
     /**
      * @param args the command line arguments
@@ -18,7 +20,7 @@ public class MainClass {
        
         //Carte c1 = new Carte("as","pique");
         //System.out.println(c1.toString());
-        new TestGui();
+        new GuiPaquet();
         
     }
     

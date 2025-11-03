@@ -2,14 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package cartes;
+package cartes.vue;
 
 import javax.swing.*;
+import cartes.model.*;
+import cartes.utils.*;
 
-/**
- *
- * @author 21911516
- */
+
 public abstract class VuePaquet extends JPanel implements EcouteurModele{
     
     protected Paquet paquet;
@@ -17,6 +16,15 @@ public abstract class VuePaquet extends JPanel implements EcouteurModele{
     public VuePaquet(Paquet paquet) {
         this.paquet = paquet;
         paquet.ajoutEcouteur(this);
+    }
+
+    @Override
+    public void modeleMisAJour(Object source){
+        repaint();
+    }
+
+    public Paquet getPaquet() {
+        return paquet;
     }
     
     

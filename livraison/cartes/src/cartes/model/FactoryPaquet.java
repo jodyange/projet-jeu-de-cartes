@@ -2,16 +2,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package cartes;
+package cartes.model;
 
-import java.util.*;
+//import java.util.*;
 
-/**
- *
- * @author 21911516
- */
+
+
+
 public class FactoryPaquet {
-    private static String[] couleur = {"piques","coeurs","carreaux","trefles"};
+    private static String[] couleur = {"Pique♠","Coeur♥","Carreau♦","Trefles♣"};
     private static String[] hauteur = {"2","3","4","5","6","7","8","9","10","Valet","Dame","Roi","As"};
     
     
