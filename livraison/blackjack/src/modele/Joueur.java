@@ -5,13 +5,23 @@
 package modele;
 
 import cartes.*;
-
+import cartes.model.*;
 /**
  *
  * @author 21911516
  */
 public class Joueur implements IJoueur {
-    
+
+/**
+ * Reste à faire : 
+ * 1) ajouter les attributs : nom, mise, gain, main (de type Paquet)
+ * 
+ * 2) faire le constructeur avec : nom, mise, main
+ * Note l'attribut gain peut etre initialisé à 0 (zero) dans le constructeur.
+ * 
+ * 3) faire les getters et les setters
+ * Note : le setter de l'attribut gain est une incrémentation avec la nouveau gain
+ */
     
 
     public String getNom() {
@@ -33,6 +43,8 @@ public class Joueur implements IJoueur {
     
     /**
      * implementation :  comment un joueur joue au blackjack
+     * 
+     * un exemple basique serait de faire que le joueur pioche une carte.
      */
     public void jouer(RegleBlackjack modeDeJeu) {
         throw new UnsupportedOperationException("Not supported yet.");

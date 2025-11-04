@@ -5,6 +5,7 @@
 package modele;
 
 import cartes.*;
+import cartes.model.*;
 
 /**
  *

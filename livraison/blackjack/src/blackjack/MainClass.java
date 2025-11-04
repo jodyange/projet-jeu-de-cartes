@@ -4,9 +4,8 @@
  */
 package blackjack;
 
-
-import cartes.Carte;
-
+import cartes.*;
+import cartes.model.*;
 /**
  *
  * @author 21911516
