@@ -12,6 +12,10 @@ import cartes.model.*;
  */
 public class Joueur implements IJoueur {
 
+public Joueur(String string, int i, Paquet paquet) {
+        //TODO Auto-generated constructor stub
+    }
+
 /**
  * Reste à faire : 
  * 1) ajouter les attributs : nom, mise, gain, main (de type Paquet)
