@@ -10,47 +10,85 @@ import modele.strategie.*;
 
 /**
  *
- * @author 21911516
+ * @author 22310270
  */
 public class Croupier implements IJoueur {
 
     /**
      * Reste à faire :
-     * 1) ajouter les attributs : nom, mise, gain, main (de type Paquet)
+     * 1) ajouter les attributs : nom, mise, gain, main (de type Paquet) #FAIT
      * 
      * 2) faire le constructeur avec : nom, mise, main, strategieCroupier (de type
-     * AbstractStrategieIA)
-     * Note l'attribut gain peut etre initialisé à 0 (zero) dans le constructeur.
+     * AbstractStrategieIA) #FAIT
+     * Note l'attribut gain peut etre initialisé à 0 (zero) dans le constructeur. #FAIT j'ai mis 0.0 plutot(double)
      * 
-     * 3) faire les getters et les setters
+     * 3) faire les getters et les setters #FAIT
      * 
      * Note : le setter de l'attribut gain est une incrémentation avec la nouveau
-     * gain
+     * gain #FAIT
      * 
      *
      */
 
+    private String nom;
+    private Paquet main;
+    private double mise;
+    private double gain;
     private AbstractStrategieIA strategieCroupier; // le client du pattern strategy
 
-    public Croupier(Object object, String string, int i, Paquet paquet) {
-        // TODO Auto-generated constructor stub
+    /**
+     * !!! JAVADOC à faire pour chaque méthose !!!!
+     * 
+     * Constructeur de la classe
+     * @param nom le nom donné au croupier
+     * @param main la piocha dans la main du croupier
+     * @param mise le somme d'argent misée
+     * @param strategieCroupier la stratégier que le croupier implémente
+     */
+    public Croupier(String nom, Paquet main, double mise, AbstractStrategieIA strategieCroupier) {
+        this.nom = nom;
+        this.main = main;
+        this.mise = mise;
+        this.gain = 0.0;
+        this.strategieCroupier = strategieCroupier;
     }
 
+     @Override
     public String getNom() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return nom;
     }
 
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    @Override
     public Paquet getMain() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return main;
     }
 
+    public void setMain(Paquet main) {
+        this.main = main;
+    }
+
+    @Override
     public double getMise() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return mise;
     }
 
-    public double getGain() {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void setMise(double mise) {
+        this.mise = mise;
     }
+
+    @Override
+    public double getGain() {
+        return gain;
+    }
+
+    public void setGain(double gain){
+        this.gain = this.gain + gain;
+    }
+
 
     public AbstractStrategieIA getStrategieCroupier() {
         return strategieCroupier;
@@ -65,7 +103,6 @@ public class Croupier implements IJoueur {
     public void jouer(RegleBlackjack modeDeJeu) {
         // throw new UnsupportedOperationException("Not supported yet.");
         if (this.strategieCroupier == null) {
-
             IAStrategieAgressive iaAgressive = new IAStrategieAgressive();
             iaAgressive.jouerStrategie(this, modeDeJeu);
         } else {
