@@ -28,7 +28,7 @@ public class MainClass {
 
         Paquet pioche = FactoryPaquet.createPaquet52Carte();  // paquet principal
         Joueur j = new Joueur("Joueur", 100, new Paquet());   // main vide
-        Croupier c = new Croupier(null, "Croupier", 0, new Paquet()); // main vide
+        Croupier c = new Croupier("croupier", new Paquet(), 0, null); // main vide
 
         RegleBlackjack regle = new RegleBlackjack(j, c, pioche);
         ControleurBlackjack ctrl = new ControleurBlackjack(regle);

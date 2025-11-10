@@ -1,9 +1,13 @@
 package vue;
 
+import java.util.Scanner;
+
 import modele.IJoueur;
 import modele.RegleBlackjack;
 
 public class VueConsoleBlackjack {
+
+    Scanner scan = new Scanner(System.in);
 
     /**
      * Permet d'afficher les cartes du joueur.
