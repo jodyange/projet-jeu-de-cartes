@@ -1,0 +1,297 @@
+\documentclass[12pt,a4paper]{article}
+
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{xcolor}
+
+\usepackage{listings}
+\usepackage{xcolor}
+\lstdefinestyle{pseudo}{
+  backgroundcolor=\color{gray!5},
+  basicstyle=\ttfamily\small,
+  frame=single,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  breaklines=true,
+  showstringspaces=false
+}
+
+
+
+\geometry{margin=2.5cm}
+\setstretch{1.15}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+
+
+\title{\textbf{Rapport de Projet :\\ Jeux de cartes et Blackjack}}
+\author{
+  \textbf{Université de Caen Normandie}\\
+  Licence 3 Informatique – SINFL5A1\\[1em]
+  \textbf{Groupe 2A :}\\
+  Esther ADEKOYA,\\
+  Saybou KONE,\\
+  Zakiath TOUKOUROU,\\   
+  Jody-Ange AGBOHOUTO. \\ \\  
+  Chargé de TP : M. Yann MATHET \\ \\ \\
+}
+\date{Rendu : 5 décembre 2025}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+\tableofcontents
+\newpage
+
+% =============================
+\section{Introduction}
+Ce projet s'inscrit dans le cadre du cours méthode de conception et a pour objectif de développer :
+\begin{itemize}
+  \item Une librairie générique de manipulation de jeux de cartes ;
+  \item Une application de jeu de \textbf{Blackjack} s'appuyant sur cette librairie.
+\end{itemize}
+
+Le développement s'est appuyé sur une architecture MVC et la mise en œuvre de plusieurs design pattern.
+
+
+
+% =============================
+\section{Présentation du jeu de Blackjack}
+
+Le \textbf{Blackjack} est un jeu de cartes, joué entre un ou plusieurs joueurs et un croupier ou dealer.
+L'objectif du jeu est simple : obtenir une pioche/main(dans notre version) dont la valeur totale est la plus proche possible de 21,
+sans jamais dépasser ce nombre.
+
+\subsection{Règles de base du jeu}
+\begin{itemize}
+  \item Chaque joueur reçoit deux cartes, tout comme le croupier (dont une carte est face cachée).
+  \item Les cartes numérotées valent leur valeur normales, les figures (\textit{valet, dame, roi}) valent 10, et l'\textit{As} vaut 1 ou 11 selon la main du joueur.
+  \item Le joueur peut choisir de :
+    \begin{itemize}
+      \item \textbf{Tirer}: recevoir une carte supplémentaire.
+      \item \textbf{Rester} : conserver sa main actuelle.
+      \item \textbf{Doubler} : doubler sa mise et tirer une seule carte supplémentaire.
+      \item \textbf{Abandonner} : abandonner la partie et récupérer la moitié de sa mise.
+      \item \textbf{Séparer} (\textit{Split}) : séparer deux cartes identiques en deux mains (si la règle est autorisée).
+    \end{itemize}
+  \item Si la main d’un joueur dépasse 21, il \textbf{perd automatiquement} (on dit qu’il a bust ).
+  \item Le croupier joue ensuite selon des règles fixes : il tire jusqu’à avoir au moins 17.
+\end{itemize}
+
+\subsection{Règles implémentées dans notre version}
+Parmi toutes les règles existantes du blackjack, voici celles de base que nous avons implémentées :
+\begin{itemize}
+  \item Distribution initiale de deux cartes à chaque joueur et au croupier.
+  \item Calcul dynamique de la valeur des mains, avec gestion des \textit{As} (11 ou 1 selon la situation).
+  \item Tour de jeu du joueur : possibilité de tirer ou de rester.
+  \item Tour automatique du croupier : il tire des cartes jusqu’à atteindre une valeur minimale de 17.
+  \item Détection des situations de \textit{blackjack} et de \textit{bust}.
+  \item Comparaison finale des mains pour déterminer le gagnant.
+\end{itemize}
+
+\subsection{Détermination du gagnant}
+À la fin du tour :
+\begin{itemize}
+  \item Si le joueur n’a pas dépassé 21 et que sa main est supérieure à celle du croupier, il gagne.
+  \item Si le croupier dépasse 21, tous les joueurs encore en jeu gagnent.
+  \item Si les deux ont la même valeur, il y a \textbf{égalité} (\textit{push}).
+\end{itemize}
+
+\bigskip
+Cette version numérique du jeu met en œuvre ces règles de base, avec des options supplémentaires comme
+la stratégie automatisée du croupier et des IA pour simuler des adversaires.
+
+% =============================
+\section{Architecture logicielle}
+
+\subsection{Structure générale du projet}
+Le projet est composé de deux modules indépendants :
+\begin{itemize}
+  \item \textbf{cartes} : librairie réutilisable pour différents jeux de cartes ;
+  \item \textbf{blackjack} : application concrète exploitant la librairie \texttt{cartes}.
+\end{itemize}
+
+\noindent
+Le découpage logique suit le modèle MVC :
+\begin{itemize}
+  \item \textbf{Model} : logique du jeu, règles et données (cartes, paquets, joueurs) ;
+  \item \textbf{View} : affichage console ou graphique des cartes et du déroulement ;
+  \item \textbf{Controller} : gestion du déroulement d'une partie.
+\end{itemize}
+
+\subsection{Organisation des packages}
+L’arborescence du projet est la suivante :
+
+\begin{verbatim}
+livraison
+|-- cartes
+|   `-- src
+|       `-- cartes
+|           |-- model
+|           |   |-- Carte.java
+|           |   |-- FactoryPaquet.java
+|           |   `-- Paquet.java
+|           |-- vue
+|           |   |-- GuiPaquet.java
+|           |   |-- VuePaquet.java
+|           |   |-- VuePaquetCache.java
+|           |   `-- VuePaquetVisible.java
+|           |-- controleur
+|           |   |-- ControleurChoixCarteVersPaquet.java
+|           |   `-- ControleurPiocheVersPaquet.java
+|           `-- utils
+|               |-- AbstractModeleEcoutable.java
+|               `-- EcouteurModele.java
+|
+`-- blackjack
+    `-- src
+        |-- blackjack
+        |   `-- MainClass.java
+        |-- controleur
+        |   `-- ControleurBlackjack.java
+        |-- modele
+        |   |-- Croupier.java
+        |   |-- IJoueur.java
+        |   |-- Joueur.java
+        |   |-- RegleBlackjack.java
+        |   `-- strategie
+        |       |-- AbstractStrategieIA.java
+        |       |-- IAStrategieAgressive.java
+        |       `-- IAStrategieDefensive.java
+        `-- vue
+            `-- VueConsoleBlackjack.java
+\end{verbatim}
+
+
+\subsection{Principe de séparation MVC}
+\begin{itemize}
+  \item Le \textbf{modèle} contient toutes les données et la logique du jeu (cartes, joueurs, règles).
+  \item La \textbf{vue} affiche les informations au joueur (texte ou interface graphique).
+  \item Le \textbf{contrôleur} orchestre le déroulement du jeu, en faisant le lien entre le modèle et la vue.
+\end{itemize}
+
+\subsection{Dépendance entre modules}
+Le module \texttt{blackjack} dépend du module \texttt{cartes} :
+\begin{itemize}
+  \item \texttt{blackjack} importe les classes du paquet \texttt{cartes.model} pour manipuler les cartes et les paquets.
+  \item \texttt{cartes} est totalement indépendant et peut être réutilisé pour d’autres jeux (ex. poker, bataille).
+\end{itemize}
+
+
+% =============================
+\section{Diagrammes UML}
+
+\subsection{Diagramme de classes}
+\begin{figure}[h!]
+    \centering
+    %\includegraphics[width=0.8\textwidth]{diagramme_classes.png}
+    \caption{Diagramme de classes du projet}
+\end{figure}
+
+\subsection{Architecture MVC}
+\begin{figure}[h!]
+    \centering
+    %\includegraphics[width=0.8\textwidth]{diagramme_mvc.png}
+    \caption{Architecture MVC entre la librairie et le jeu de Blackjack}
+\end{figure}
+
+% =============================
+\section{Design Patterns utilisés}
+
+\begin{itemize}
+  \item \textbf{Factory Method} : création d'un paquet standard via \texttt{FactoryPaquet}.
+  \item \textbf{Strategy} : comportement différent des IA (agressive, defensive, etc.).
+  \item \textbf{MVC} : séparation claire entre modèle, vue et contrôleur.
+  \item \textbf{Observer} : pour notifier la vue des changements du modèle.
+\end{itemize}
+
+% =============================
+\section{Description des algorithmes clés}
+
+\subsection{Pseudo-code de la méthode \texttt{valeurMain}}
+L’algorithme \texttt{valeurMain()} additionne les valeurs des cartes et ajuste la valeur des As (11 ou 1) si le total dépasse 21.
+
+\begin{lstlisting}[style=pseudo, caption={Calcul de la valeur d'une main au Blackjack}]
+fonction valeurMain(joueur)
+    valeurTotale := 0
+    nombreAs := 0
+
+    pour chaque carte dans la main du joueur faire
+        valeur := valeurDeLaCarte(carte)
+
+        si valeur = 11 alors
+            nombreAs := nombreAs + 1
+        fin si
+
+        valeurTotale := valeurTotale + valeur
+    fin pour
+
+    tant que valeurTotale > 21 et nombreAs > 0 faire
+        valeurTotale := valeurTotale - 10
+        nombreAs := nombreAs - 1
+    fin tant que
+
+    retourner valeurTotale
+fin fonction
+\end{lstlisting}
+
+
+
+
+\subsection{Tour du croupier}
+Le croupier tire des cartes tant que la valeur de sa main est inférieure à 17, selon la stratégie choisie.
+
+\subsection{Déroulement d’une partie}
+\begin{enumerate}
+  \item Mélange du paquet ;
+  \item Distribution de deux cartes à chaque joueur et au croupier ;
+  \item Tour des joueurs (tirer, rester, doubler, abandonner) ;
+  \item Tour du croupier ;
+  \item Comparaison des mains et calcul des gains.
+\end{enumerate}
+
+% =============================
+\section{Tests et robustesse}
+
+Les principaux tests effectués :
+\begin{itemize}
+  \item Mélange correct du paquet (aucune carte manquante) ;
+  \item Valeur correcte des mains (gestion des As) ;
+  \item Détection des \textit{blackjack} et des dépassements (\textit{bust}) ;
+  \item Bon fonctionnement des stratégies IA.
+\end{itemize}
+
+% =============================
+\section{Conclusion et perspectives}
+
+Ce projet nous a permis de mettre en pratique les principes de conception orientée objet :
+héritage, encapsulation, réutilisabilité, et patrons de conception.
+
+Des améliorations futures pourraient inclure :
+\begin{itemize}
+  \item Gestion des splits et de l’assurance ;
+  \item Interface graphique (JavaFX ou Swing) ;
+  \item Mode multijoueur local ou réseau.
+\end{itemize}
+
+\newpage
+\section*{Annexes}
+\begin{itemize}
+  \item Diagrammes UML supplémentaires ;
+  \item Extraits de code commentés.
+\end{itemize}
+
+\end{document}
