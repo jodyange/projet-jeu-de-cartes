@@ -13,6 +13,6 @@ import modele.*;
  */
 public abstract class AbstractStrategieIA{
     
-    public abstract void jouerStrategie(RegleBlackjack strategieJeu);
+    public abstract void jouerStrategie(IJoueur joueur,RegleBlackjack strategieJeu);
     
 }

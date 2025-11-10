@@ -12,14 +12,16 @@ import modele.*;
  * @author 21911516
  */
 public class IAStrategieDefensive extends AbstractStrategieIA{
+ 
+
     
     /**
      * implemente une strategie defensive de jeu de l'IA
      * @param strategieJeu
      */
-
+    
     @Override
-    public void jouerStrategie(RegleBlackjack strategieJeu) {
+    public void jouerStrategie(IJoueur joueur, RegleBlackjack strategieJeu) {
         
         throw new UnsupportedOperationException("Not supported yet."); 
     }

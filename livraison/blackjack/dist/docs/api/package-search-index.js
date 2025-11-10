@@ -1,1 +1,1 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"blackjack"},{"l":"modele"},{"l":"modele.strategie"}];updateSearchResults();
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"blackjack"},{"l":"controleur"},{"l":"modele"},{"l":"modele.strategie"},{"l":"vue"}];updateSearchResults();

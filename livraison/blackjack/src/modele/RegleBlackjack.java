@@ -7,6 +7,7 @@ package modele;
 import java.util.*;
 
 import cartes.*;
+import cartes.model.*;
 
 /**
  *
@@ -23,11 +24,23 @@ public class RegleBlackjack {
     private List<IJoueur> joueurs;
     private Croupier croupier;
     private final int NOMBRE_MAIN_INITIALE = 2;
+    private Joueur j;
 
     public RegleBlackjack() {
         this.main = FactoryPaquet.createPaquet52Carte();
         this.joueurs = new ArrayList<>();
         this.croupier = croupier;
+        this.joueurs.add(this.croupier);
+        this.initialiserPartie();
+    }
+
+    public RegleBlackjack(Joueur j, Croupier croupier, Paquet main) {
+        this.main = main;
+        this.j = j;
+        this.croupier = croupier;
+        this.joueurs = new ArrayList<>();
+        this.joueurs.add(this.croupier);
+        this.joueurs.add(j);
     }
 
     public Paquet getMain() {
@@ -40,6 +53,15 @@ public class RegleBlackjack {
 
     public Croupier getCroupier() {
         return this.croupier;
+    }
+
+    public Joueur getJoueur() {
+        return this.j;
+    }
+
+    // Permet d'ajouter un joueur dans la liste
+    public void ajouterJoueur(Joueur j) {
+        this.joueurs.add(j);
     }
 
     /**
@@ -64,7 +86,7 @@ public class RegleBlackjack {
      * @param main
      * @return la valeur de la carte.
      */
-    private int valeurMain(IJoueur joueur) {
+    public int valeurMain(IJoueur joueur) {
         int valeurTotal = 0;
         int asValeur = 0;
 
@@ -101,21 +123,22 @@ public class RegleBlackjack {
     /**
      * Permet de savoir si un joueur a fait un blackjack
      */
-    public boolean estBlackjack() {
-        return false;
+    public boolean estBlackjack(IJoueur joueur) {
+        return joueur.getMain().getTaille() == 2 && this.valeurMain(joueur) == 21;
     }
 
     /**
      * Permet de savoir si un joueur a depassé un total de 21 points
      */
-    public boolean estBust() {
-        return false;
+    public boolean estBust(IJoueur joueur) {
+        return this.valeurMain(joueur) > 21;
     }
 
     /**
      * Permet à un joueur de piocher une carte durant une partie
      */
-    public void piocherUneCarte() {
+    public void piocherUneCarte(IJoueur joueur) {
+        joueur.getMain().ajouterCarteEnDessous(this.main.retirerPremiereCarte());
     }
 
     /**
@@ -123,7 +146,9 @@ public class RegleBlackjack {
      * Elle va melanger les cartes du paquet avant la distribution des cartes
      * initiales.
      */
-    public void faireUnePartie() {
+    public void initialiserPartie() {
+        this.main.melangerCarte();
+        this.distribuerCartesInitiales();
     }
 
     /**

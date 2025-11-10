@@ -4,9 +4,12 @@
  */
 package blackjack;
 
-
-import cartes.Carte;
-
+import cartes.*;
+import cartes.model.*;
+import controleur.ControleurBlackjack;
+import modele.Croupier;
+import modele.Joueur;
+import modele.RegleBlackjack;
 /**
  *
  * @author 21911516
@@ -22,6 +25,15 @@ public class MainClass {
         Carte c1 = new Carte("as","pique");
         System.out.println("invoqué : "+c1.toString());
         System.out.println("invoqué : "+c1.getHauteur());
+
+        Paquet pioche = FactoryPaquet.createPaquet52Carte();  // paquet principal
+        Joueur j = new Joueur("Joueur", 100, new Paquet());   // main vide
+        Croupier c = new Croupier("croupier", new Paquet(), 0, null); // main vide
+
+        RegleBlackjack regle = new RegleBlackjack(j, c, pioche);
+        ControleurBlackjack ctrl = new ControleurBlackjack(regle);
+        ctrl.jouerPartie();   
+
         
     }
     

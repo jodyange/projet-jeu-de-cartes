@@ -9,7 +9,7 @@
 package modele;
 
 import cartes.*;
-
+import cartes.model.*;
 /**
  * @author Zakiath TOUKOUROU
  */
@@ -18,20 +18,17 @@ public class Joueur implements IJoueur {
     private Paquet main;
     private double mise;
     private double gain;
-    
-    /**
-     * Le constructeur de la classe Joueur instancie un joueur complet avec le nom du joueur, sa main, sa mise et son gain
-     */
-    public Joueur(String nom, Paquet main, double mise, double gain){
+
+    public Joueur(String nom, Paquet main, double mise){
         this.nom = nom;
         this.main = main;
         this.mise = mise;
-        this.gain = gain;
-    }
-        
+        this.gain = 0;
+    }  
+
     /**
-     * getNom() retourne le nom du joueur
-     */
+     * getNom() retourne le nom du joueur */  
+
     public String getNom() {
         return this.nom;
     }
@@ -59,7 +56,7 @@ public class Joueur implements IJoueur {
 
     
     /**
-     * jouer() définit comment un joueur joue au blackjack
+     * implementation :  comment un joueur joue au blackjack
      */
     @Override
     public void jouer(RegleBlackjack modeDeJeu) {
