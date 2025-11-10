@@ -7,12 +7,9 @@ package modele.strategie;
 
 import modele.*;
 
-/**
- *
- * @author 21911516
- */
-public abstract class AbstractStrategieIA{
+
+public interface Strategie{
     
-    public abstract void jouerStrategie(IJoueur joueur,RegleBlackjack strategieJeu);
+    public void jouer(IJoueur joueur, RegleBlackjack strategieJeu);
     
 }

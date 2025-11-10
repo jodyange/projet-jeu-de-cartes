@@ -7,11 +7,8 @@ package modele.strategie;
 
 import modele.*;
 
-/**
- *
- * @author 21911516
- */
-public class IAStrategieDefensive extends AbstractStrategieIA{
+
+public class JoueurIA implements Strategie{
  
 
     
@@ -21,7 +18,14 @@ public class IAStrategieDefensive extends AbstractStrategieIA{
      */
     
     @Override
-    public void jouerStrategie(IJoueur joueur, RegleBlackjack strategieJeu) {
+    public void jouer(IJoueur joueur, RegleBlackjack strategieJeu) {
+        while (strategieJeu.valeurMain(joueur)<= 19) {
+            strategieJeu.piocherUneCarte(joueur);
+            if(strategieJeu.estBust(joueur)){
+                break ;
+            }
+            
+        }
         
         throw new UnsupportedOperationException("Not supported yet."); 
     }

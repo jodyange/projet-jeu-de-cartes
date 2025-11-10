@@ -34,7 +34,7 @@ public class Croupier implements IJoueur {
     private Paquet main;
     private double mise;
     private double gain;
-    private AbstractStrategieIA strategieCroupier; // le client du pattern strategy
+    private Strategie strategieCroupier; // le client du pattern strategy
 
     /**
      * !!! JAVADOC à faire pour chaque méthose !!!!
