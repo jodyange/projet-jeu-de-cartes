@@ -1,5 +1,8 @@
 package modele;
 
+/**
+ *  @author ADEKOYA
+ */
 public enum Action {
     DEMANDER_UNE_CARTE,
     NE_RIEN_FAIRE,
