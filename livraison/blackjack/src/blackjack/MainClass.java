@@ -2,14 +2,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-package blackjack;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import cartes.*;
 import cartes.model.*;
-import controleur.ControleurBlackjack;
-import modele.Croupier;
-import modele.Joueur;
-import modele.RegleBlackjack;
+
+import modele.*;
+import strategie.CroupierStrat;
+import strategie.HumaineStrat;
+
+//import modele.RegleBlackjack;
 /**
  *
  * @author 21911516
@@ -20,21 +24,34 @@ public class MainClass {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+
         System.out.println("hello World");
-        Carte c1 = new Carte("as","pique");
-        System.out.println("invoqué : "+c1.toString());
-        System.out.println("invoqué : "+c1.getHauteur());
+        Carte c1 = new Carte("as", "pique");
+        System.out.println("invoqué : " + c1.toString());
+        System.out.println("invoqué : " + c1.getHauteur());
 
-        Paquet pioche = FactoryPaquet.createPaquet52Carte();  // paquet principal
-        Joueur j = new Joueur("Joueur", 100, new Paquet());   // main vide
-        Croupier c = new Croupier("croupier", new Paquet(), 0, null); // main vide
+        Paquet pioche = FactoryPaquet.createPaquet52Carte();
 
-        RegleBlackjack regle = new RegleBlackjack(j, c, pioche);
-        ControleurBlackjack ctrl = new ControleurBlackjack(regle);
-        ctrl.jouerPartie();   
+        Joueur joueur = new Joueur("Humain", new Paquet(), 10, 100, new HumaineStrat());
+        Croupier croupier = new Croupier("Croupier", new Paquet(), 0, new CroupierStrat());
 
-        
+        List<Joueur> joueurs = new ArrayList<>();
+        joueurs.add(joueur);
+
+        MoteurBlackjack moteur = new MoteurBlackjack(pioche, croupier, joueurs);
+
+        System.out.println("-------Début de la partie-----");
+        System.out.println("Mise avant résultat : " + joueur.getMise());
+
+        moteur.runUnTour();
+
+        moteur.calculerResultats();
+
+        System.out.println("Score joueur : " + joueur.valeurMain());
+        System.out.println("Argent joueur : " + joueur.getArgent());
+
+        System.out.println("Score croupier : " + croupier.valeurMain());
+
     }
-    
+
 }
