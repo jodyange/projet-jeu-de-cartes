@@ -26,5 +26,8 @@ public interface IActeur {
 
     void setEtat(EtatJoueur e);
 
+    int getScore();
+
     EtatJoueur getEtat();
+
 }

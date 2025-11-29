@@ -33,7 +33,7 @@ public class MoteurBlackjack {
         this.paquet = paquet;
         this.joueurs = new ArrayList<>();
         this.croupier = croupier;
-        joueurs.add(croupier);
+        //joueurs.add(croupier);
         if (participants != null) {
             joueurs.addAll(participants);
         }
@@ -143,7 +143,7 @@ public class MoteurBlackjack {
 
             // Blackjack naturel
             if (this.estBlackjack(j) && !this.estBlackjack(croupier)) {
-                this.gagner(j, 1.5);
+                this.gagner(j, 2.5);
                 continue;
             }
 

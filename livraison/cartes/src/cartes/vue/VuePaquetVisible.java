@@ -1,59 +1,88 @@
-
 package cartes.vue;
 
+import javax.swing.*;
 import java.awt.*;
-
 import cartes.model.*;
 
-/**
- *
- * @author 21911516
- */
 public class VuePaquetVisible extends VuePaquet {
-    
-    protected Paquet paquet;
-    private final int largeurCarte = 80;
-    private final int hauteurCarte = 100;
 
-    public VuePaquetVisible(Paquet paquet) {
-        super(paquet);
-        this.paquet = paquet;
-        setPreferredSize(new Dimension(650, 120));
+    private boolean cacherPremiere;
+    private int decalage = 25; // Décalage horizontal entre les cartes
+
+    public VuePaquetVisible(Paquet paquet, boolean cacherPremiere) {
+        super(paquet, "Vue");
+        this.cacherPremiere = cacherPremiere;
+        setLayout(null); // Positionnement absolu pour gérer le chevauchement
+        setBackground(new Color(0, 100, 0)); // vert casino
+        setPreferredSize(new Dimension(150, 120));
+        modeleMisAJour(this);
     }
-    
 
-    @Override
-    public void paintComponent(Graphics g){
-        super.paintComponent(g);
-        Graphics2D g2D = (Graphics2D) g;
-        g2D.setFont(new Font("SansSerif", Font.PLAIN, 12));
-        
-        int x = 10;
-        for (int i = 0; i < paquet.getTaille(); i++){
-            Carte carte = paquet.getListeCartes().get(i);
-            g2D.setColor(Color.WHITE);
-            g2D.fillRoundRect(x, 10, largeurCarte,  hauteurCarte,10, 10);
-            g2D.setColor(Color.BLACK);
-            g2D.drawRoundRect(x, 10, largeurCarte, hauteurCarte, 10, 10);
+    /** Met à jour l’affichage du paquet */
+    public void modeleMisAJour(Object object) {
+        this.removeAll();
 
-            //g2D.setColor(Color.BLACK);
-            g2D.drawString(carte.getHauteur().toString(), x + 5, 25);
-            g2D.drawString(carte.getCouleur().toString(), x + 5, 45);
-            //g2D.drawString(carte.toString(), x + 5, 60);
-            x += largeurCarte +5;
+        int i = 0;
+        for (Carte carte : paquet.getListeCartes()) {
+            JPanel cartePanel = creerCartePanel(carte, cacherPremiere && i == 0);
+
+            int x = i * decalage;
+            int y = 20; // même ligne
+            cartePanel.setBounds(x, y, 70, 100);
+            this.add(cartePanel);
+            i++;
         }
 
-        int largeurTotale = paquet.getTaille() * (largeurCarte + 5) + 10;
-        int hauteurTotale = hauteurCarte + 20;
-        setPreferredSize(new Dimension(largeurTotale, hauteurTotale));
         revalidate();
-                    
-    }
-
-    
-    @Override
-    public void modeleMisAJour(Object source){
         repaint();
     }
-     
+
+    /** Crée un panneau représentant une carte (rectangulaire, texte + couleur) */
+    private JPanel creerCartePanel(Carte carte, boolean cachee) {
+        JPanel panel = new JPanel();
+        panel.setLayout(new GridBagLayout());
+        panel.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
+
+        if (cachee) {
+            panel.setBackground(Color.DARK_GRAY);
+            JLabel label = new JLabel("??");
+            label.setForeground(Color.WHITE);
+            label.setFont(new Font("Arial", Font.BOLD, 16));
+            panel.add(label);
+        } else {
+            panel.setBackground(Color.WHITE);
+            JLabel label = new JLabel(carte.getHauteur() + symboleCouleur(carte.getCouleur()));
+            label.setFont(new Font("Arial", Font.BOLD, 16));
+            label.setForeground(couleurTexte(carte.getCouleur()));
+            panel.add(label);
+        }
+
+        return panel;
+    }
+
+    /** Symboles selon couleur */
+    private String symboleCouleur(String couleur) {
+        if (couleur.contains("Pique")) return "♠";
+        if (couleur.contains("Coeur")) return "♥";
+        if (couleur.contains("Carreau")) return "♦";
+        if (couleur.contains("Trefles")) return "♣";
+        return "?";
+    }
+
+    /** Couleur du texte selon la couleur */
+    private Color couleurTexte(String couleur) {
+        if (couleur.contains("Coeur") || couleur.contains("Carreau"))
+            return Color.RED;
+        return Color.BLACK;
+    }
+
+    public void setCacherPremiere(boolean cacherPremiere) {
+        this.cacherPremiere = cacherPremiere;
+        modeleMisAJour(this);
+    }
+
+    public void setDecalage(int decalage) {
+        this.decalage = decalage;
+        modeleMisAJour(this);
+    }
 }

@@ -17,14 +17,19 @@ import strategie.*;
  */
 public class Croupier extends AbstractActeur {
 
+    private Paquet pocheVisible;
+    private Paquet pocheCache;
+
     /**
      * Constructeur de la classe Croupier.
      * 
      * @param nom        Le nom du croupier
      * @param pochecache Le paquet caché du croupier
      */
-    public Croupier(String nom, Paquet main, double argent, Strategie strategie) {
+    public Croupier(String nom, Paquet main, double argent, Strategie strategie, Paquet pochecache) {
         super(nom, main, 0, argent, strategie);
+        this.pocheCache = pochecache;
+        this.pocheVisible = new Paquet();
     }
 
     @Override
@@ -34,6 +39,14 @@ public class Croupier extends AbstractActeur {
         if (valeur < 17)
             return Action.DEMANDER_UNE_CARTE;
         return Action.NE_RIEN_FAIRE;
+    }
+
+    public Paquet getPocheVisible() {
+        return this.pocheVisible;
+    }
+
+    public Paquet getPocheCachee() {
+        return this.pocheCache;
     }
 
 }

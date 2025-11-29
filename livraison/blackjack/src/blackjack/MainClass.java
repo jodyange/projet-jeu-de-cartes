@@ -8,7 +8,7 @@ import java.util.List;
 
 import cartes.*;
 import cartes.model.*;
-
+import controleur.BlackjackControleur;
 import modele.*;
 import strategie.CroupierStrat;
 import strategie.HumaineStrat;
@@ -25,15 +25,13 @@ public class MainClass {
      */
     public static void main(String[] args) {
 
-        System.out.println("hello World");
-        Carte c1 = new Carte("as", "pique");
-        System.out.println("invoqué : " + c1.toString());
-        System.out.println("invoqué : " + c1.getHauteur());
-
         Paquet pioche = FactoryPaquet.createPaquet52Carte();
 
+        
+
         Joueur joueur = new Joueur("Humain", new Paquet(), 10, 100, new HumaineStrat());
-        Croupier croupier = new Croupier("Croupier", new Paquet(), 0, new CroupierStrat());
+       // Croupier croupier = new Croupier("Croupier", new Paquet(), 0, new CroupierStrat());
+        Croupier croupier = new Croupier("Croupier",new Paquet(), 0, new CroupierStrat(), pioche);
 
         List<Joueur> joueurs = new ArrayList<>();
         joueurs.add(joueur);

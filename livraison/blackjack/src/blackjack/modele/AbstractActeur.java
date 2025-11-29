@@ -1,9 +1,18 @@
 package modele;
 
-import cartes.*;
-import cartes.model.*;
-import state.*;
+import cartes.model.Carte;
+import cartes.model.Paquet;
 import strategie.Strategie;
+import state.*;
+
+/**
+* Classe abstraite représentant un acteur du jeu (Joueur, Croupier).
+* Chaque acteur a une main, un score, de l'argent, et une stratégie de jeu.
+* Cette classe fournit des méthodes pour gérer les cartes, calculer le score,
+    et interagir avec la stratégie du joueur.
+*
+* @author ADEKOYA
+*/
 
 public abstract class AbstractActeur implements IActeur {
 
@@ -13,6 +22,7 @@ public abstract class AbstractActeur implements IActeur {
     protected double gain;
     protected double argent;
     protected Strategie strategie;
+    protected int score;
     protected EtatJoueur etat;
 
     public AbstractActeur(String nom, Paquet main, double mise, double argent, Strategie strategie) {
@@ -23,6 +33,7 @@ public abstract class AbstractActeur implements IActeur {
         this.argent = argent;
         this.strategie = strategie;
         this.gain = 0;
+        this.score = 0;
         this.etat = new EtatNormal();
     }
 
@@ -49,6 +60,10 @@ public abstract class AbstractActeur implements IActeur {
     @Override
     public double getArgent() {
         return argent;
+    }
+
+    public int getScore() {
+        return this.score;
     }
 
     @Override

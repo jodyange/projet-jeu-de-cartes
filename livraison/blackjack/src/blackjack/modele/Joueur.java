@@ -17,7 +17,7 @@ import strategie.Strategie;
 /**
  * @author Zakiath TOUKOUROU
  */
-public class Joueur extends AbstractActeur {
+public class Joueur extends AbstractActeur{
 
     // private double mise;
 

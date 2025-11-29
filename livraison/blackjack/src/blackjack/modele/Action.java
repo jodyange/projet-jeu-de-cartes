@@ -8,5 +8,6 @@ public enum Action {
     NE_RIEN_FAIRE,
     DOUBLER_SA_MISE,
     ABANDONNER
+    
 }
 
