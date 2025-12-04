@@ -2,7 +2,6 @@ package vue;
 
 import javax.swing.*;
 
-
 import java.awt.*;
 
 import modele.Croupier;
@@ -16,7 +15,7 @@ import cartes.vue.VuePaquetCache;
  * - Ses trois paquets : poche visible, main, pioche
  * - Son argent total en bas
  */
-public class VueCroupier extends JPanel implements EcouteurModele{
+public class VueCroupier extends JPanel implements EcouteurModele {
 
     private Croupier croupier;
     private VuePaquetVisible vuePocheVisible;
@@ -54,7 +53,7 @@ public class VueCroupier extends JPanel implements EcouteurModele{
         vueMain.setDecalage(InterfaceSetting.DECALAGE_CARTE);
         vueMain.setPreferredSize(InterfaceSetting.DIMENSION_MAIN);
 
-        vuePioche = new VuePaquetCache(croupier.getPocheCachee()); 
+        vuePioche = new VuePaquetCache(croupier.getPocheCachee());
         vuePioche.setPreferredSize(InterfaceSetting.DIMENSION_PIOCHE);
 
         // Ajout dans l'ordre
@@ -75,14 +74,12 @@ public class VueCroupier extends JPanel implements EcouteurModele{
         add(bas, BorderLayout.SOUTH);
     }
 
-    
-
-     /** Retourne le texte complet du label (nom + score) */
+    /** Retourne le texte complet du label (nom + score) */
     private String getTitre() {
         return "Croupier : " + croupier.getNom() + " : " + this.croupier.getScore();
     }
 
-     /** Appelée quand le modèle change (depuis Joueur) */
+    /** Appelée quand le modèle change (depuis Joueur) */
     @Override
     public void modeleMisAJour(Object source) {
         if (source == this.croupier) {
@@ -124,11 +121,16 @@ public class VueCroupier extends JPanel implements EcouteurModele{
         vueMain.modeleMisAJour(croupier.getMain());
         vuePocheVisible.modeleMisAJour(croupier.getMain());
         vuePioche.modeleMisAJour(croupier.getMain());
-        //vueArgent.setValeur(croupier.getArgent().getMontant());
+        // vueArgent.setValeur(croupier.getArgent().getMontant());
     }
 
     public Croupier getCroupier() {
         return croupier;
+    }
+
+    /** Permet de changer le croupier (nouvelle donne) */
+    public void setCroupier(Croupier c) {
+        this.croupier = c;
     }
 
 }

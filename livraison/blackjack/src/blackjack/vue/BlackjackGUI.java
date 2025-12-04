@@ -1,12 +1,16 @@
 package vue;
 
 import javax.swing.*;
+
+import controleur.ControleurBlackjack;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 import modele.*;
+import modele.Action;
 
 /**
  * Fenêtre principale représentant le plateau complet du Blackjack.
@@ -28,6 +32,7 @@ public class BlackjackGUI extends JFrame implements ActionListener {
         this.blackjack = blackjack;
         this.vueDemandeMise = new VueDemandeMise(this);
         this.vuesJoueurs = new ArrayList<>();
+  
 
         // ---- Paramètres de la fenêtre ----
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -89,11 +94,44 @@ public class BlackjackGUI extends JFrame implements ActionListener {
         setContentPane(plateauPanel);
     }
 
-    
+    public VueCroupier getVueCroupier() {
+        return vueCroupier;
+    }
+
+    public VueAction getVueAction() {
+        return vueAction;
+    }
+
+    public VueControle getVueControle() {
+        return vueControle;
+    }
+
+    public VueDemandeMise getVueDemandeMise() {
+        return vueDemandeMise;
+    }
+
+    public void setMoteur(MoteurBlackjack moteur) {
+        this.blackjack = moteur;
+        rafraichirTout();
+    }
+
+    /** Rafraîchir toutes les vues (croupier + joueurs) */
+    public void rafraichirTout() {
+        vueCroupier.rafraichir();
+        for (VueJoueur vj : vuesJoueurs) {
+            vj.modeleMisAJour(vj);
+        }
+        plateauPanel.revalidate();
+        plateauPanel.repaint();
+    }
+
+    /** Boîte d’info "casino" */
+    public void afficherInfo(String message) {
+        new InfoVue(this, message).setVisible(true);
+    }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        
-
+        //tout est géré par ControleurBlackjack
     }
 }

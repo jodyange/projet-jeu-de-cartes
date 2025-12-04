@@ -19,7 +19,7 @@ public class VueAction extends JPanel {
         this.boutons = new EnumMap<>(Action.class);
         setLayout(null);
         setPreferredSize(new Dimension(500, 500));
-        setOpaque(false); 
+        setOpaque(false);
 
         int centerX = 250;
         int centerY = 250;
@@ -47,11 +47,16 @@ public class VueAction extends JPanel {
 
     private String formatLabel(Action action) {
         switch (action) {
-            case DEMANDER_UNE_CARTE: return "Carte";
-            case NE_RIEN_FAIRE: return "Rester";
-            case DOUBLER_SA_MISE: return "Miser +";
-            case ABANDONNER: return "Abandon";
-            default: return action.name();
+            case DEMANDER_UNE_CARTE:
+                return "Carte";
+            case NE_RIEN_FAIRE:
+                return "Rester";
+            case DOUBLER_SA_MISE:
+                return "Miser +";
+            case ABANDONNER:
+                return "Abandon";
+            default:
+                return action.name();
         }
     }
 
@@ -65,4 +70,11 @@ public class VueAction extends JPanel {
         Graphics2D g2 = (Graphics2D) g.create();
         g2.dispose();
     }
+
+    public void addActionListenerToAll(ActionListener l) {
+        for (VueBouton b : boutons.values()) {
+            b.addActionListener(l);
+        }
+    }
+
 }

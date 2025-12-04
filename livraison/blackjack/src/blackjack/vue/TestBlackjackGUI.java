@@ -1,6 +1,5 @@
 package vue;
 
-
 import javax.swing.*;
 import java.util.ArrayList;
 
@@ -10,32 +9,33 @@ import strategie.HumaineStrat;
 import strategie.JoueurIAStrat;
 import strategie.Strategie;
 import cartes.model.*;
+import controleur.ControleurBlackjack;
 
 public class TestBlackjackGUI {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            // Simulation du modèle
             Paquet pioche = FactoryPaquet.createPaquet52Carte();
-            Paquet main = new Paquet();
-            for (int i = 1; i <= 2; i++) {
-                Carte c = new Carte("4","Pique♠");
-                main.ajouterCarteEnDessous(c);
-            }
 
-            Croupier croupier = new Croupier("Croupier",main, 0, new CroupierStrat(), new Paquet());
-            Joueur j1 = new Joueur("Alice",main, 1000, 10000, new HumaineStrat());
-            Joueur j2 = new Joueur("Bob",main,1000, 10000, new JoueurIAStrat());
+            Paquet mainCroupier = new Paquet();
+            Paquet mainJ1 = new Paquet();
+            Paquet mainJ2 = new Paquet();
+
+            Croupier croupier = new Croupier("Croupier", mainCroupier, 0, new CroupierStrat(), pioche);
+            Joueur j1 = new Joueur("Alice", mainJ1, 1000, 10000, new HumaineStrat());
+            Joueur j3 = new Joueur("Humain",  new Paquet(), 0, 10000, null);
+
+            // Joueur j2 = new Joueur("Bob", mainJ2, 1000, 10000, new JoueurIAStrat());
 
             ArrayList<Joueur> joueurs = new ArrayList<>();
-            joueurs.add(j1);
-            joueurs.add(j2);
+            joueurs.add(j3);
+            // joueurs.add(j2);
 
-            //Paquet p = FactoryPaquet.createPaquet52Carte();
-            MoteurBlackjack blackjack = new MoteurBlackjack(main, croupier, joueurs);
+            MoteurBlackjack blackjack = new MoteurBlackjack(pioche, croupier, joueurs);
 
-            // Création de la fenêtre
             BlackjackGUI gui = new BlackjackGUI(blackjack);
+            ControleurBlackjack ctrl = new ControleurBlackjack(blackjack, gui);
+            gui.setVisible(true);
 
             gui.setVisible(true);
         });

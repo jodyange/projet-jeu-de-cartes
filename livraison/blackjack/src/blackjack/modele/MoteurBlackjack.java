@@ -5,7 +5,6 @@
 package modele;
 
 import java.util.*;
-import state.*;
 import cartes.*;
 import cartes.model.*;
 
@@ -33,7 +32,7 @@ public class MoteurBlackjack {
         this.paquet = paquet;
         this.joueurs = new ArrayList<>();
         this.croupier = croupier;
-        //joueurs.add(croupier);
+        // joueurs.add(croupier);
         if (participants != null) {
             joueurs.addAll(participants);
         }
@@ -102,16 +101,75 @@ public class MoteurBlackjack {
 
     public void runUnTour() {
 
-        for (IActeur j : joueurs) {
-            while (!(j.getEtat() instanceof EtatBust) &&
-                    !(j.getEtat() instanceof EtatRester) &&
-                    !(j.getEtat() instanceof EtatBlackjack)) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("========= NOUVEAU TOUR =========");
 
-                j.getEtat().jouer(j, this);
+        // --- TOUR DES JOUEURS ---
+        for (IActeur joueur : joueurs) {
+
+            System.out.println("\n--- Tour de " + joueur.getNom() + " ---");
+
+            while (true) {
+
+                System.out.println("Main actuelle : " + joueur.getMain());
+                System.out.println("Valeur : " + joueur.valeurMain());
+
+                if (estBlackjack(joueur)) {
+                    System.out.println("BLACKJACK !");
+                    break;
+                }
+
+                if (estBust(joueur)) {
+                    System.out.println("BUST !");
+                    break;
+                }
+
+                // Choix utilisateur
+                System.out.print("Action (1=Piocher, 2=Rester): ");
+                String choix = scanner.nextLine();
+
+                if ("1".equals(choix)) {
+                    this.piocherUneCarte(joueur);
+                } else if ("2".equals(choix)) {
+                    break;
+                } else {
+                    System.out.println("Commande invalide.");
+                }
             }
         }
 
+        // --- TOUR DU CROUPIER ---
+        System.out.println("\n--- Tour du Croupier ---");
 
+        while (croupier.valeurMain() < 17) {
+
+            this.piocherUneCarte(croupier);
+
+            System.out.println("Croupier pioche...");
+            System.out.println("Main: " + croupier.getMain());
+            System.out.println("Valeur: " + croupier.valeurMain());
+        }
+
+        if (estBust(croupier)) {
+            System.out.println("CROUPIER BUST !");
+        } else {
+            System.out.println("Croupier reste avec " + croupier.valeurMain());
+        }
+
+        // --- CALCUL DES GAINS ---
+        System.out.println("\n=== RESULTATS ===");
+        calculerResultats();
+
+        // --- AFFICHAGE FINAL ---
+        for (IActeur joueur : joueurs) {
+
+            System.out.println("\n" + joueur.getNom());
+            System.out.println("Main: " + joueur.getMain());
+            System.out.println("Score: " + joueur.valeurMain());
+            System.out.println("Argent restant: " + joueur.getArgent());
+        }
+
+        System.out.println("===== FIN DU TOUR =====\n");
     }
 
     public void gagner(IActeur joueur, double multiplicateur) {

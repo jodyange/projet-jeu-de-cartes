@@ -18,6 +18,12 @@ public class VuePaquetVisible extends VuePaquet {
         modeleMisAJour(this);
     }
 
+    public VuePaquetVisible(Paquet paquet) {
+        super(paquet, "vue");
+        this.paquet = paquet;
+        setPreferredSize(new Dimension(650, 120));
+    }
+
     /** Met à jour l’affichage du paquet */
     public void modeleMisAJour(Object object) {
         this.removeAll();
@@ -62,10 +68,14 @@ public class VuePaquetVisible extends VuePaquet {
 
     /** Symboles selon couleur */
     private String symboleCouleur(String couleur) {
-        if (couleur.contains("Pique")) return "♠";
-        if (couleur.contains("Coeur")) return "♥";
-        if (couleur.contains("Carreau")) return "♦";
-        if (couleur.contains("Trefles")) return "♣";
+        if (couleur.contains("Pique"))
+            return "♠";
+        if (couleur.contains("Coeur"))
+            return "♥";
+        if (couleur.contains("Carreau"))
+            return "♦";
+        if (couleur.contains("Trefles"))
+            return "♣";
         return "?";
     }
 

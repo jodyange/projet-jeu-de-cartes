@@ -4,6 +4,9 @@
  */
 package cartes;
 
+import cartes.vue.GuiPaquet;
+import vue.*;
+
 /**
  *
  * @author 21911516
@@ -15,11 +18,11 @@ public class Demo {
      */
     public static void main(String[] args) {
         // TODO code application logic here
-       
-        //Carte c1 = new Carte("as","pique");
-        //System.out.println(c1.toString());
-        //new GuiPaquet();
-        
+
+        // Carte c1 = new Carte("as","pique");
+        // System.out.println(c1.toString());
+        new GuiPaquet();
+
     }
-    
+
 }

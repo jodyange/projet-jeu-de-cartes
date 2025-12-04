@@ -1,7 +1,6 @@
 package modele;
 
 import cartes.model.Paquet;
-import state.EtatJoueur;
 
 public interface IActeur {
     String getNom();
@@ -24,10 +23,9 @@ public interface IActeur {
 
     boolean doubleMise();
 
-    void setEtat(EtatJoueur e);
 
     int getScore();
 
-    EtatJoueur getEtat();
+
 
 }

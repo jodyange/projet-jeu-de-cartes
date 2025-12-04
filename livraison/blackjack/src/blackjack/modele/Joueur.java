@@ -39,4 +39,9 @@ public class Joueur extends AbstractActeur{
         return Action.NE_RIEN_FAIRE;
     }
 
+    public void setTourTermine(boolean b) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setTourTermine'");
+    }
+
 }
