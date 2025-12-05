@@ -5,7 +5,7 @@
 package cartes;
 
 import cartes.vue.GuiPaquet;
-import vue.*;
+//import vue.*;
 
 /**
  *
