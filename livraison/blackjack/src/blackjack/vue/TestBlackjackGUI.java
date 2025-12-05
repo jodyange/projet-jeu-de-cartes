@@ -9,7 +9,6 @@ import strategie.HumaineStrat;
 import strategie.JoueurIAStrat;
 import strategie.Strategie;
 import cartes.model.*;
-import controleur.ControleurBlackjack;
 
 public class TestBlackjackGUI {
 
