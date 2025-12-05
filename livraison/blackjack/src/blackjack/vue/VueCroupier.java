@@ -14,6 +14,7 @@ import cartes.vue.VuePaquetCache;
  * - Nom affiché en haut
  * - Ses trois paquets : poche visible, main, pioche
  * - Son argent total en bas
+ * @author agbohou231
  */
 public class VueCroupier extends JPanel implements EcouteurModele {
 
@@ -27,6 +28,7 @@ public class VueCroupier extends JPanel implements EcouteurModele {
     public VueCroupier(Croupier croupier) {
         super();
         this.croupier = croupier;
+        this.croupier.ajoutEcouteur(this);
 
         // 🎲 Style général
         setLayout(new BorderLayout(10, 10));
