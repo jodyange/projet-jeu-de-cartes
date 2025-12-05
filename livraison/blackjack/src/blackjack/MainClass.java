@@ -12,6 +12,8 @@ import cartes.model.*;
 import modele.*;
 import strategie.CroupierStrat;
 import strategie.HumaineStrat;
+import strategie.JoueurIAStrat;
+import vue.BlackjackGUI;
 
 //import modele.RegleBlackjack;
 /**
@@ -25,29 +27,27 @@ public class MainClass {
      */
     public static void main(String[] args) {
 
-        Paquet pioche = FactoryPaquet.createPaquet52Carte();
+        Paquet piocheCache = FactoryPaquet.createPaquet52Carte();
 
-        Joueur joueur = new Joueur("Humain", new Paquet(), 10, 100, new HumaineStrat());
-        // Croupier croupier = new Croupier("Croupier", new Paquet(), 0, new
-        // CroupierStrat());
-        Croupier croupier = new Croupier("Croupier", new Paquet(), 0, new CroupierStrat(), pioche);
 
-        List<Joueur> joueurs = new ArrayList<>();
-        joueurs.add(joueur);
 
-        MoteurBlackjack moteur = new MoteurBlackjack(pioche, croupier, joueurs);
+        Croupier croupier = new Croupier("Alex", piocheCache);
 
-        System.out.println("-------Début de la partie-----");
-        System.out.println("Mise avant résultat : " + joueur.getMise());
+        Joueur j1 = new Joueur("Me", new Paquet(), new HumaineStrat(), new Argent(0f), new Argent(10000f));
+        //Joueur j2 = new Joueur("IA", new Paquet(), new JoueurIAStrat(), new Argent(0f), new Argent(10000f));
 
-        moteur.runUnTour();
+        ArrayList<Joueur> joueurs = new ArrayList<Joueur>();
+        joueurs.add(j1);
+        //joueurs.add(j2);
 
-        moteur.calculerResultats();
-
-        System.out.println("Score joueur : " + joueur.valeurMain());
-        System.out.println("Argent joueur : " + joueur.getArgent());
-
-        System.out.println("Score croupier : " + croupier.valeurMain());
+        try {
+        MoteurBlackjack blackjack = new MoteurBlackjack(croupier, joueurs);
+        BlackjackGUI blackjackGUI = new BlackjackGUI(blackjack);
+        blackjackGUI.setVisible(true);
+        } catch (Exception e) {
+        System.out.println("Erreur lors de la création du jeu de Blackjack : " + e.getMessage());
+        return;
+        }
 
     }
 

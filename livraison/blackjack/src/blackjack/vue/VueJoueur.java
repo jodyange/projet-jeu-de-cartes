@@ -9,16 +9,16 @@ import cartes.vue.VuePaquetVisible;
 
 public class VueJoueur extends JPanel implements EcouteurModele {
 
-    private IActeur joueur;
+    private Joueur joueur;
     private VuePaquetVisible vueMain;
     private VueArgent vueArgentTotal;
     private VueArgent vueMise;
     private JLabel nomLabel;
 
-    public VueJoueur(IActeur joueur, boolean cacherPremiereCarte) {
+    public VueJoueur(Joueur joueur, boolean cacherPremiereCarte) {
         super();
         this.joueur = joueur;
-        //this.joueur.ajoutEcouteur(this); 
+        this.joueur.ajoutEcouteur(this); 
 
         setLayout(new BorderLayout());
         setBackground(new Color(0, 100, 0)); 
@@ -35,7 +35,7 @@ public class VueJoueur extends JPanel implements EcouteurModele {
         vueMain = new VuePaquetVisible(joueur.getMain(), cacherPremiereCarte);
         vueMain.setOpaque(false);
         vueMain.setDecalage(InterfaceSetting.DECALAGE_CARTE);
-        vueMain.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2, true));   
+        //vueMain.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2, true));   
         add(vueMain, BorderLayout.CENTER);
 
         // ---- Zone argent + mise ----
@@ -69,17 +69,19 @@ public class VueJoueur extends JPanel implements EcouteurModele {
         }
     }
 
-    // public void rafraichir() {
-    //     nomLabel.setText(getTitre());
-    //     vueMain.modeleMisAJour(joueur.getMain());
-    //     vueArgentTotal.setValeur(joueur.getArgent().getMontant());
-    //     vueMise.setValeur(joueur.getMise().getMontant());
-    //     revalidate();
-    //     repaint();
-    // }
+    public void rafraichir() {
+        nomLabel.setText(getTitre());
+        vueMain.modeleMisAJour(joueur.getMain());
+        vueArgentTotal.setValeur(joueur.getArgent().getMontant());
+        vueMise.setValeur(joueur.getMise().getMontant());
+        revalidate();
+        repaint();
+    }
 
-    //public Joueur getJoueur() { return joueur; }
+    public Joueur getJoueur() { return joueur; }
     public VuePaquetVisible getVueMain() { return vueMain; }
     public VueArgent getVueArgentTotal() { return vueArgentTotal; }
     public VueArgent getVueMise() { return vueMise; }
+
+
 }

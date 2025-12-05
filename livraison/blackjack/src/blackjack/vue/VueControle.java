@@ -11,7 +11,7 @@ import javax.swing.JPanel;
 public class VueControle extends JPanel {
     private final int centerX = 250;
     private final int centerY = 250;
-    private final int radius = 160;
+    private final int radius = 100;
 
     private VueBouton miserBtn;
     private VueBouton arreterBtn;
@@ -26,7 +26,7 @@ public class VueControle extends JPanel {
         miserBtn = makeBtn("Miser", 0, 4, listerner);
         arreterBtn = makeBtn("Arreter", 1, 4, listerner);
         distribuerBtn = makeBtn("Init", 2, 4, listerner);
-        autreBtn = makeBtn("Autre", 3, 4, listerner);
+        autreBtn = makeBtn("Rejouer", 3, 4, listerner);
 
         add(miserBtn);
         add(arreterBtn);
@@ -40,7 +40,7 @@ public class VueControle extends JPanel {
         int y = (int) (centerY + radius * Math.sin(angle));
 
         VueBouton bouton = new VueBouton(name);
-        bouton.setBounds(x - 60, y - 60, 120, 120);
+        bouton.setBounds(x - 50, y - 50, 100, 100);
         bouton.addActionListener(listerner);
         return bouton;
     }
@@ -55,6 +55,10 @@ public class VueControle extends JPanel {
 
     public VueBouton getDistribuerBtn() {
         return this.distribuerBtn;
+    }
+
+    public VueBouton getRejouerBtn() {
+        return autreBtn;
     }
 
   

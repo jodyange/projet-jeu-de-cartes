@@ -123,7 +123,7 @@ public class VueCroupier extends JPanel implements EcouteurModele {
         vueMain.modeleMisAJour(croupier.getMain());
         vuePocheVisible.modeleMisAJour(croupier.getMain());
         vuePioche.modeleMisAJour(croupier.getMain());
-        // vueArgent.setValeur(croupier.getArgent().getMontant());
+        vueArgent.setValeur(croupier.getArgent().getMontant());
     }
 
     public Croupier getCroupier() {

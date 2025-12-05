@@ -23,6 +23,15 @@ public interface Strategie {
      * @param croupier Le croupier, utilisé pour certaines décisions de jeu
      * @return L'action choisie par l'acteur (tirer une carte, rester, etc.)
      */
-    public Action jouer(IActeur joueur, MoteurBlackjack moteur);
+    public Action jouer(IActeur joueur, Croupier croupier);
+
+
+    /**
+     * Détermine le montant que le joueur doit miser pour la prochaine manche.
+     *
+     * @param joueur Le {@link Joueur} pour lequel la mise est calculée (nécessaire pour connaître son solde).
+     * @return Le montant de la mise souhaitée en tant que {@code float}.
+     */
+    public float miser(Joueur joueur);
 
 }

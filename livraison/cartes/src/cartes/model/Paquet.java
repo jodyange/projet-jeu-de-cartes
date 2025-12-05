@@ -6,6 +6,14 @@ import cartes.utils.*;
 
 import cartes.utils.AbstractModeleEcoutable;
 
+/**
+ * Représente un paquet ou une pile de cartes.
+ * Cette classe gère une collection ordonnée de {@link Carte} et fournit
+ * des méthodes pour manipuler le paquet (ajouter, retirer, mélanger, couper).
+ * <p>
+ * Elle étend {@code AbstractModeleEcoutable}, notifiant les écouteurs
+ * de tout changement d'état du paquet.
+ */
 
 public class Paquet extends AbstractModeleEcoutable {
     
@@ -19,6 +27,13 @@ public class Paquet extends AbstractModeleEcoutable {
         return listeCartes;
     }
 
+    /**
+     * Vide complètement le paquet de toutes ses cartes et notifie les écouteurs.
+     */
+    public void viderPaquet(){
+        this.listeCartes.clear();
+        this.fireChangement();
+    }
     
     public void ajouterCarteAuDessus(Carte carte){
         listeCartes.add(0,carte); 

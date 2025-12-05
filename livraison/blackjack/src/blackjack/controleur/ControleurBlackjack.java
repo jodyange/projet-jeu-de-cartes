@@ -29,13 +29,13 @@ public class ControleurBlackjack implements ActionListener {
         this.gui = gui;
 
         // On suppose que le premier joueur de la liste est l'humain
-        List<IActeur> acteurs = moteur.getJoueurs();
+        List<Joueur> acteurs = moteur.getJoueurs();
         if (!acteurs.isEmpty() && acteurs.get(0) instanceof Joueur) {
             this.joueurHumain = (Joueur) acteurs.get(0);
         }
 
         // On branche le contrôleur sur la VueAction
-        gui.getVueAction().addActionListenerToAll(this);
+        //gui.getVueAction().addActionListenerToAll(this);
 
         // // On branche sur les boutons de VueControle
         gui.getVueControle().getMiserBtn().addActionListener(this);
@@ -68,17 +68,17 @@ public class ControleurBlackjack implements ActionListener {
 
             // --- Boutons d'action de jeu (VueAction) ---
             Action action = Action.valueOf(cmd);
-            gererActionJoueur(action);
+            //gererActionJoueur(action);
 
             // Si le joueur a fini son tour
-            if (action == Action.NE_RIEN_FAIRE
-                    || action == Action.ABANDONNER
-                    || action == Action.DOUBLER_SA_MISE
-                    || moteur.estBust(joueurHumain)) {
+            // if (action == Action.NE_RIEN_FAIRE
+            //         || action == Action.ABANDONNER
+            //         || action == Action.DOUBLER_SA_MISE
+            //         || moteur.estBust(joueurHumain)) {
 
-                tourDesIAEtCroupier();
-                moteur.calculerResultats();
-            }
+            //     tourDesIAEtCroupier();
+            //     moteur.calculerResultats();
+            // }
 
             gui.rafraichirTout();
 
@@ -102,98 +102,32 @@ public class ControleurBlackjack implements ActionListener {
             throw new BJException("Aucun joueur humain défini.");
         }
         // on met à jour son nom et sa mise
-        joueurHumain.setMise(mise);
         joueurHumain.setNom(nom);
     }
 
     /** Lancer une nouvelle donne : on recrée un paquet et on redistribue */
     private void nouvelleDonne() {
 
-        // Nouveau paquet mélangé
-        Paquet nouveauPaquet = cartes.model.FactoryPaquet.createPaquet52Carte();
+        // // Nouveau paquet mélangé
+        // Paquet nouveauPaquet = cartes.model.FactoryPaquet.createPaquet52Carte();
 
-        // Récupération du croupier actuel
-        Croupier croupier = moteur.getCroupier();
+        // // Récupération du croupier actuel
+        // Croupier croupier = moteur.getCroupier();
 
-        // Récupérer les joueurs
-        List<IActeur> acteurs = moteur.getJoueurs();
-        ArrayList<Joueur> joueurs = new ArrayList<>();
+        // // Récupérer les joueurs
+        // List<IActeur> acteurs = moteur.getJoueurs();
+        // ArrayList<Joueur> joueurs = new ArrayList<>();
 
-        for (IActeur acteur : acteurs) {
-            if (acteur instanceof Joueur) {
-                joueurs.add((Joueur) acteur);
-            }
-        }
+        // for (IActeur acteur : acteurs) {
+        //     if (acteur instanceof Joueur) {
+        //         joueurs.add((Joueur) acteur);
+        //     }
+        // }
 
-        // Création d'un nouveau moteur
-        this.moteur = new MoteurBlackjack(nouveauPaquet, croupier, joueurs);
+        // // Création d'un nouveau moteur
+        // this.moteur = new MoteurBlackjack(nouveauPaquet, croupier, joueurs);
 
-        // Mise à jour dans la GUI
-        gui.setMoteur(moteur);
-    }
-
-    /** Gérer un clic d’action pour le joueur humain */
-    private void gererActionJoueur(Action action) throws BJException {
-        if (joueurHumain == null) {
-            throw new BJException("Aucun joueur humain pour jouer.");
-        }
-
-        switch (action) {
-            case DEMANDER_UNE_CARTE:
-                moteur.piocherUneCarte(joueurHumain);
-                if (moteur.estBust(joueurHumain)) {
-                    gui.afficherInfo("Bust ! Vous avez dépassé 21.");
-                }
-                break;
-            case NE_RIEN_FAIRE:
-                // Le joueur termine son tour
-                // joueurHumain.setTourTermine(true);
-                break;
-
-            case DOUBLER_SA_MISE:
-                if (joueurHumain.doubleMise()) {
-                    moteur.piocherUneCarte(joueurHumain);
-                } else {
-                    gui.afficherInfo("Vous n'avez pas assez d'argent pour doubler.");
-                }
-                break;
-
-            case ABANDONNER:
-                joueurHumain.perdreMise();
-                gui.afficherInfo("Vous abandonnez ce tour.");
-                break;
-        }
-    }
-
-    /** Laisser les IA et le croupier jouer leur tour automatiquement */
-    private void tourDesIAEtCroupier() {
-        for (IActeur a : moteur.getJoueurs()) {
-            if (a == joueurHumain)
-                continue;
-
-            boolean continuer = true;
-            while (continuer) {
-                Action act = a.play(moteur);
-                switch (act) {
-                    case DEMANDER_UNE_CARTE:
-                        moteur.piocherUneCarte(a);
-                        if (moteur.estBust(a)) {
-                            continuer = false;
-                        }
-                        break;
-                    case DOUBLER_SA_MISE:
-                        if (a.doubleMise()) {
-                            moteur.piocherUneCarte(a);
-                        }
-                        continuer = false;
-                        break;
-                    case ABANDONNER:
-                    case NE_RIEN_FAIRE:
-                    default:
-                        continuer = false;
-                        break;
-                }
-            }
-        }
+        // // Mise à jour dans la GUI
+        // gui.setMoteur(moteur);
     }
 }

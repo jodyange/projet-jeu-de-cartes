@@ -7,21 +7,17 @@ public interface IActeur {
 
     Paquet getMain();
 
-    double getMise();
-
-    double getGain();
-
-    double getArgent();
+    Argent getArgent();
 
     int valeurMain(); // calcule la valeur de la main d'un acteur
 
-    Action play(MoteurBlackjack moteur); // joue selon sa strategie
+    Action play(Croupier croupier); // joue selon sa strategie
 
-    void gagner(double somme);
+    boolean estBlackjack();
 
-    void perdreMise();
+    boolean estBust();
 
-    boolean doubleMise();
+    boolean detientSoft();
 
 
     int getScore();

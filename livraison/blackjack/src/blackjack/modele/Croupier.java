@@ -37,7 +37,7 @@ public class Croupier extends AbstractActeur {
      * @param pochecache Le paquet caché du croupier
      */
     public Croupier(String nom, Paquet pochecache) {
-        super(nom, new Paquet(), 0, new CroupierStrat());
+        super(nom, new Paquet(), new Argent(0f), new CroupierStrat());
         this.pocheCache = pochecache;
         this.pocheVisible = new Paquet();
     }
@@ -83,7 +83,7 @@ public class Croupier extends AbstractActeur {
      * @param somme Le montant positif à ramasser.
      * @throws Exception Si la somme est négative.
      */
-    public void ramasserSomme(double somme) throws Exception {
+    public void ramasserSomme(float somme) throws Exception {
         if (somme < 0) {
             throw new Exception("La somme ne peut être inférieur à zéro");
         }
@@ -114,7 +114,7 @@ public class Croupier extends AbstractActeur {
             }
             
             this.fireChangement();
-            Thread.sleep(1000); // Pause pour simuler le temps de distribution
+            Thread.sleep(100); // Pause pour simuler le temps de distribution
 
         } catch (Exception e) {
             System.err.println("Erreur lors du tirage de carte par le Croupier : " + e.getMessage());

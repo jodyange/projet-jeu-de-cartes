@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package strategie;
 
 //import java.util.List;
@@ -26,8 +23,8 @@ public class CroupierStrat implements Strategie {
      * @return L'action du croupier (demander une carte ou ne rien faire)
      */
     @Override
-    public Action jouer(IActeur joueur, MoteurBlackjack moteur) {
-        int score = joueur.valeurMain();
+    public Action jouer(IActeur joueur, Croupier croupier) {
+        int score = joueur.getScore();
 
         // Règle de base
         if (score < 17) {
@@ -35,6 +32,18 @@ public class CroupierStrat implements Strategie {
         }
 
         return Action.NE_RIEN_FAIRE;
+    }
+
+    /**
+     * Pour le Croupier, cette méthode n'est pas utilisée car il ne mise pas.
+     *
+     * @param joueur Le joueur (ici, le Croupier n'est pas censé miser).
+     * @return Toujours {@code 0f}.
+     */
+    @Override
+    public float miser(Joueur joueur){
+        
+        return 0f;
     }
 
 }

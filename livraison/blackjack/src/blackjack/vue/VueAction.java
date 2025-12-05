@@ -23,7 +23,7 @@ public class VueAction extends JPanel {
 
         int centerX = 250;
         int centerY = 250;
-        int radius = 160;
+        int radius = 100;
 
         Action[] actions = Action.values();
         int n = actions.length;
@@ -36,7 +36,7 @@ public class VueAction extends JPanel {
             int y = (int) (centerY + radius * Math.sin(angle));
 
             VueBouton bouton = new VueBouton(formatLabel(action));
-            bouton.setBounds(x - 60, y - 60, 120, 120);
+            bouton.setBounds(x - 50, y - 50, 100, 100);
             bouton.addActionListener(listener);
             bouton.setActionCommand(action.name());
 
@@ -52,7 +52,7 @@ public class VueAction extends JPanel {
             case NE_RIEN_FAIRE:
                 return "Rester";
             case DOUBLER_SA_MISE:
-                return "Miser +";
+                return "Doubler";
             case ABANDONNER:
                 return "Abandon";
             default:
@@ -71,10 +71,10 @@ public class VueAction extends JPanel {
         g2.dispose();
     }
 
-    public void addActionListenerToAll(ActionListener l) {
-        for (VueBouton b : boutons.values()) {
-            b.addActionListener(l);
-        }
-    }
+    // public void addActionListenerToAll(ActionListener l) {
+    //     for (VueBouton b : boutons.values()) {
+    //         b.addActionListener(l);
+    //     }
+    // }
 
 }

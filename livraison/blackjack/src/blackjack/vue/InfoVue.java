@@ -60,8 +60,9 @@ public class InfoVue extends JDialog {
 
         // ---- Taille et position ----
         pack();
-        setSize(350, 160);
+        setSize(700, 160);
         setLocationRelativeTo(parent);
+        setVisible(true);
     }
 
     /** 🔹 Utilisation simple */

@@ -21,23 +21,25 @@ public class TestBlackjackGUI {
             Paquet mainJ1 = new Paquet();
             Paquet mainJ2 = new Paquet();
 
-            Croupier croupier = new Croupier("Croupier", mainCroupier, 0, new CroupierStrat(), pioche);
-            Joueur j1 = new Joueur("Alice", mainJ1, 1000, 10000, new HumaineStrat());
-            Joueur j3 = new Joueur("Humain",  new Paquet(), 0, 10000, null);
+            Croupier croupier = new Croupier("Alex", pioche);
+            Joueur j1 = new Joueur("Alice", mainJ1, new HumaineStrat(), new Argent(0f), new Argent(10000f));
+            Joueur j3 = new Joueur("Humain",  new Paquet(), new HumaineStrat(), new Argent(0f), new Argent(10000f));
 
             // Joueur j2 = new Joueur("Bob", mainJ2, 1000, 10000, new JoueurIAStrat());
 
             ArrayList<Joueur> joueurs = new ArrayList<>();
             joueurs.add(j3);
-            // joueurs.add(j2);
+            //joueurs.add(j1);
 
-            MoteurBlackjack blackjack = new MoteurBlackjack(pioche, croupier, joueurs);
+            try{
+                MoteurBlackjack blackjack = new MoteurBlackjack(croupier, joueurs);
 
-            BlackjackGUI gui = new BlackjackGUI(blackjack);
-            ControleurBlackjack ctrl = new ControleurBlackjack(blackjack, gui);
-            gui.setVisible(true);
-
-            gui.setVisible(true);
+                BlackjackGUI gui = new BlackjackGUI(blackjack);
+                gui.setVisible(true);
+            }catch(Exception e) {
+                System.out.println("Erreur lors de la création du jeu de Blackjack : " + e.getMessage());
+                return;
+            }
         });
     }
 }
